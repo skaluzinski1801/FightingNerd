@@ -1,0 +1,38 @@
+# APP CHANGELOG
+
+## [v1.0.0] (3) - TODO
+- only load `SF6`, `T8` and `GGST` on the first launch
+- added icon for jumping state
+- `Move`
+  - increased property icon size
+  - added move name if available
+- Bugs
+  - fixed the bug where toasts showed nonsensical content
+    - the cause is still unknown but with proper errors shown, we can narrow it down in the future
+  - created SQL destructive migration
+
+## [v1.0.0] - TODO
+- initial internal testing release
+
+## [v0.4.0] - 2026-06-26
+- reduced apk size with obfuscation and minimization
+- `Move`
+  - more fields after expanding
+- fixed navigation animations
+
+## [v0.3.0] - 2026-06-24
+- `Move`
+  - expandable to show videos or images
+- `Quiz`
+  - adjusted heights and paddings
+- `More`
+  - feature settings now require hitting Save
+  - features wipe their cache on disable
+- `Saved` - disabled
+- performance improvements for first-time loads
+
+## [v0.2.0] - 2026-06-24
+- Quiz tab
+
+## [v0.1.0] - TODO
+- reworked the whole theme

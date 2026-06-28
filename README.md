@@ -1,48 +1,167 @@
-This is a Kotlin Multiplatform project targeting Android, iOS, Desktop (JVM).
+<img width="3600" height="1200" alt="banner" src="https://github.com/user-attachments/assets/cb97083b-8ecc-4496-852b-c5ed48514b1f" />
 
-* [/composeApp](./composeApp/src) is for code that will be shared across your Compose Multiplatform applications.
-  It contains several subfolders:
-  - [commonMain](./composeApp/src/commonMain/kotlin) is for code that’s common for all targets.
-  - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-    For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-    the [iosMain](./composeApp/src/iosMain/kotlin) folder would be the right place for such calls.
-    Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./composeApp/src/jvmMain/kotlin)
-    folder is the appropriate location.
 
-* [/iosApp](./iosApp/iosApp) contains iOS applications. Even if you’re sharing your UI with Compose Multiplatform,
-  you need this entry point for your iOS app. This is also where you should add SwiftUI code for your project.
 
-### Build and Run Android Application
+# FightingNerd
 
-To build and run the development version of the Android app, use the run configuration from the run widget
-in your IDE’s toolbar or build it directly from the terminal:
-- on macOS/Linux
-  ```shell
-  ./gradlew :composeApp:assembleDebug
+Frame data targeting Discord bot and mobile apps:
+- 🧩 highly extensible
+  - 📘 glossary
+  - 📚 [any community Wikis](https://github.com/Sophon/FightingNerd/wiki/Features#list-of-feature-modules)
+- 🌐 multiplatform:
+  - 🤖 Android
+  - 🍏 iOS
+  - 💬 Discord
+
+[![Add Bot](https://img.shields.io/badge/Add_to_Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/oauth2/authorize?client_id=1438716136790429776&permissions=346112&integration_type=0&scope=applications.commands+bot)
+
+[![ko-fi](https://img.shields.io/badge/Support_on_Ko--fi-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white)](https://ko-fi.com/sorryuken)
+
+
+### [CURRENT FEATURE MODULES](https://github.com/Sophon/FightingNerd/wiki/Features#list-of-feature-modules)
+
+```mermaid
+graph LR
+  classDef green fill:green,color:#000
+  classDef grey fill:lightgrey,color:#000
+  classDef yellow fill:#FFEB3B,color:#000
+
+  subgraph Bots
+    discordBot[Discord bot]
+    twitchBot[Twitch bot]
+  end
+
+  subgraph "Mobile Clients"
+    android[Android]
+    iOS[iOS]
+  end
+
+  subgraph Features
+    glossaryInfil[Glossary Infil]
+    communityWiki[Community Wiki]
+    elo[Ranked stats]
+  end
+
+  subgraph Community Wiki
+    wikiWavu[Wavu + Tekken Docs]
+    supercombo[SuperCombo]
+    2xko[2XKO]
+    dustloop[Dustloop]
+    dreamcancel[DreamCancel]
+    mizuumi[Mizuumi]
+  end
+
+  subgraph Games
+    t8[Tekken 8]
+    sf6[Street Fighter 6]
+    mk1[Mortal Kombat 1]
+    ggst[Guilty Gear: Strive]
+    dbfz[Dragon Ball FighterZ]
+    gbvsr[Granblue Fantasy Versus: Rising]
+    kof15[King of Fighters XV]
+    cotw[Fatal Fury: City of the Wolves]
+    xko[2XKO]
+    melty[Melty Blood: Type Lumina]
+    bbcf[BlazBlue: Central Fiction]
+    uni2[Under Night In-Birth II Sys:Celes]
+    vsav[Vampire Savior]
+    avl[Avatar: Legends]
+  end
+
+  subgraph Ranked service
+    ewgf[EWGF]
+    cfn[CFN]
+  end
+
+  android -->|uses| communityWiki
+  iOS -->|uses| communityWiki
+
+  discordBot -->|uses| glossaryInfil
+  discordBot -->|uses| communityWiki
+  discordBot -->|uses| elo
+  twitchBot -->|uses| communityWiki
+
+  communityWiki --> wikiWavu
+  communityWiki --> supercombo
+  communityWiki --> 2xko
+  communityWiki --> dreamcancel
+  communityWiki --> dustloop
+  communityWiki --> mizuumi
+
+  elo --> ewgf
+  elo --> cfn
+
+  wikiWavu --> t8
+  supercombo --> sf6
+  supercombo --> mk1
+  supercombo --> avl
+  dustloop --> ggst
+  dustloop --> dbfz
+  dustloop --> gbvsr
+  dustloop --> bbcf
+  2xko --> xko
+  dreamcancel --> kof15
+  dreamcancel --> cotw
+  mizuumi --> melty
+  mizuumi --> uni2
+  mizuumi --> vsav
+
+
+  style discordBot fill:green,stroke:#2563EB, color:#fff
+  style android fill:yellow,stroke:green, color:#000
+  style iOS fill:yellow,stroke:green, color:#000
+  style glossaryInfil fill:green, color:#fff
+  style communityWiki fill:green, color:#fff
+  style wikiWavu fill:green, color:#fff
+  style supercombo fill:green, color:#fff
+  style dreamcancel fill:green, color:#fff
+  style dustloop fill:green, color:#fff
+  style mizuumi fill:green, color:#fff
+  style 2xko fill:green, color:#fff
+  style t8 fill:green, color:#fff
+  style sf6 fill:green, color:#fff
+  style xko fill:green, color:#fff
+  style kof15 fill:green, color:#fff
+  style cotw fill:green, color:#fff
+  style ggst fill:green, color:#fff
+  style mk1 fill:green, color:#fff
+  style dbfz fill:green, color:#fff
+  style gbvsr fill:green, color:#fff
+  style melty fill:green, color:#fff
+  style bbcf fill:green, color:#fff
+  style uni2 fill:green, color:#fff
+  style vsav fill:green, color:#fff
+  style ewgf fill:green, color:#fff
+  style avl fill:yellow, color:#000
   ```
-- on Windows
-  ```shell
-  .\gradlew.bat :composeApp:assembleDebug
-  ```
 
-### Build and Run Desktop (JVM) Application
+# [CHECK THE WIKI](https://github.com/Sophon/FightingNerd/wiki)
 
-To build and run the development version of the desktop app, use the run configuration from the run widget
-in your IDE’s toolbar or run it directly from the terminal:
-- on macOS/Linux
-  ```shell
-  ./gradlew :composeApp:run
-  ```
-- on Windows
-  ```shell
-  .\gradlew.bat :composeApp:run
-  ```
+### [Long term goals](https://github.com/Sophon/FightingNerd/wiki/Features#planned-feature-modules):
+- Twitch bot
+- ELO rank services
 
-### Build and Run iOS Application
+___
+# [License](https://github.com/Sophon/FightingNerd/blob/feat/sorry/license/LICENSE.txt)
+```
+License: Apache 2.0 with Commons Clause
 
-To build and run the development version of the iOS app, use the run configuration from the run widget
-in your IDE’s toolbar or open the [/iosApp](./iosApp) directory in Xcode and run it from there.
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
 
----
+    http://www.apache.org/licenses/LICENSE-2.0
 
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+Additional restriction: Commons Clause - you may not sell the software 
+or offer it as a service. See LICENSE.txt for full terms.
+
+© 2025 Sophon
+```
+
+
